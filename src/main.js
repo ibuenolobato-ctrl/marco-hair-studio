@@ -232,6 +232,10 @@ function renderHeader() {
   const phoneDisplay = cleanText(b.phoneDisplay);
   const telDigits = phoneDisplay.replace(/[^\d+]/g, '');
   const waHref = buildWhatsappHref(b.whatsappNumber, '');
+  const firstHours = Array.isArray(activeConfig.hours)
+    ? activeConfig.hours.find((h) => cleanText(h?.time))
+    : null;
+  const hoursSnippet = firstHours ? cleanText(firstHours.time).replace(/\s*\(.*?\)\s*/g, '') : '';
 
   const hasContent = name || shortDesc || address || phoneDisplay || waHref;
   if (!hasContent) {
@@ -243,8 +247,8 @@ function renderHeader() {
 
   const addressHtml = address
     ? mapsUrl
-      ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)] hover:underline underline-offset-4">
-          <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+      ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-ink)] hover:underline underline-offset-4">
+          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--color-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
           <span>${escapeHtml(address)}</span>
         </a>`
       : `<p class="text-xs font-medium text-[var(--color-muted)]">${escapeHtml(address)}</p>`
@@ -258,34 +262,44 @@ function renderHeader() {
   }
   if (waHref) {
     actions.push(
-      `<a href="${isWireframe ? '#whatsapp-wireframe' : escapeHtml(waHref)}" ${isWireframe ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn-pill-primary badge-pill">WhatsApp</a>`
+      `<a href="${isWireframe ? '#whatsapp-wireframe' : escapeHtml(waHref)}" ${isWireframe ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn-pill-secondary badge-pill">WhatsApp</a>`
     );
   }
+  actions.push(
+    `<a href="#servicios" class="btn-pill-primary badge-pill">Reservar cita</a>`
+  );
 
   header.innerHTML = `
-    <div class="ios-card p-5 space-y-4">
-      <div class="flex items-center gap-3.5">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-ink)] text-[var(--color-surface)]" aria-hidden="true">
-          <svg class="h-6 w-6" viewBox="0 0 64 64" fill="none">
-            <circle cx="23" cy="41" r="6.5" stroke="currentColor" stroke-width="4"/>
-            <circle cx="41" cy="41" r="6.5" stroke="currentColor" stroke-width="4"/>
-            <path d="M27.5 36.5L42 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            <path d="M36.5 36.5L22 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <div class="ios-card p-6 space-y-5">
+      <div class="flex items-start gap-4">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[var(--color-ink)] text-[var(--color-surface)] shadow-md" aria-hidden="true">
+          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none">
+            <circle cx="23" cy="41" r="6.5" stroke="currentColor" stroke-width="3.8"/>
+            <circle cx="41" cy="41" r="6.5" stroke="currentColor" stroke-width="3.8"/>
+            <path d="M27.5 36.5L42 16" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M36.5 36.5L22 16" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="min-w-0 flex-1 space-y-0.5">
-          ${name ? `<h1 class="text-xl font-bold tracking-tight text-[var(--color-ink)] sm:text-2xl">${escapeHtml(name)}</h1>` : ''}
-          ${shortDesc ? `<p class="text-sm text-[var(--color-muted)]">${escapeHtml(shortDesc)}</p>` : ''}
+        <div class="min-w-0 flex-1 space-y-1">
+          ${shortDesc ? `<p class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">${escapeHtml(shortDesc)}</p>` : ''}
+          ${name ? `<h1 class="font-editorial text-[34px] leading-[1.02] tracking-tight text-[var(--color-ink)] sm:text-[38px]">${escapeHtml(name)}</h1>` : ''}
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            ${
+              hoursSnippet
+                ? `<span class="meta-chip tabular-nums">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    ${escapeHtml(hoursSnippet)}
+                  </span>`
+                : ''
+            }
+            ${addressHtml}
+          </div>
         </div>
       </div>
-      ${
-        addressHtml || actions.length > 0
-          ? `<div class="flex flex-col gap-3 border-t ios-divider pt-3.5 sm:flex-row sm:items-center sm:justify-between">
-              ${addressHtml || '<span></span>'}
-              ${actions.length > 0 ? `<div class="flex flex-wrap items-center gap-2">${actions.join('')}</div>` : ''}
-            </div>`
-          : ''
-      }
+
+      <div class="flex flex-wrap items-center gap-2 border-t ios-divider pt-4">
+        ${actions.join('')}
+      </div>
     </div>
   `;
 }
@@ -300,7 +314,7 @@ function renderServices() {
     : [];
 
   if (countEl) {
-    countEl.textContent = services.length > 0 ? `${services.length}` : '';
+    countEl.textContent = services.length > 0 ? `${services.length} servicios` : '';
   }
 
   if (services.length === 0) {
@@ -318,20 +332,31 @@ function renderServices() {
       const duration = cleanText(srv.duration);
       const price = cleanText(srv.price);
       const desc = cleanText(srv.description);
-      const meta = [duration, price].filter(Boolean).join(' · ');
+      const isSelected = selectedService && selectedService.name === srv.name;
 
       return `
-        <article class="flex items-center justify-between gap-4 p-4 sm:px-5 sm:py-4">
-          <div class="min-w-0 flex-1 space-y-0.5">
-            <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h3 class="text-[15px] font-semibold tracking-tight text-[var(--color-ink)]">${escapeHtml(name)}</h3>
-              ${meta ? `<span class="text-xs font-medium text-[var(--color-muted)] tabular-nums badge-pill">${escapeHtml(meta)}</span>` : ''}
+        <article class="service-row ${isSelected ? 'is-selected' : ''} flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <h3 class="text-[16px] font-bold tracking-tight text-[var(--color-ink)] leading-snug">${escapeHtml(name)}</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                duration
+                  ? `<span class="meta-chip tabular-nums">
+                      <svg class="h-3 w-3 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                      ${escapeHtml(duration)}
+                    </span>`
+                  : ''
+              }
+              ${desc ? `<span class="text-xs text-[var(--color-muted)]">${escapeHtml(desc)}</span>` : ''}
             </div>
-            ${desc ? `<p class="text-xs text-[var(--color-muted)] leading-relaxed">${escapeHtml(desc)}</p>` : ''}
           </div>
-          <button type="button" data-service-index="${idx}" class="btn-pill-primary badge-pill text-xs sm:text-sm">
-            Reservar
-          </button>
+
+          <div class="flex items-center gap-3.5 shrink-0">
+            ${price ? `<span class="text-xl font-extrabold tracking-tight text-[var(--color-ink)] tabular-nums badge-pill sm:text-2xl">${escapeHtml(price)}</span>` : ''}
+            <button type="button" data-service-index="${idx}" class="${isSelected ? 'btn-pill-secondary' : 'btn-pill-primary'} badge-pill">
+              ${isSelected ? 'Elegido ✓' : 'Reservar'}
+            </button>
+          </div>
         </article>
       `;
     })
@@ -345,6 +370,7 @@ function renderServices() {
       const targetService = services[idx];
       if (!targetService) return;
       selectedService = targetService;
+      renderServices();
       renderBookingSection();
       const bookingSection = document.getElementById('reservar');
       if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
@@ -365,9 +391,16 @@ function renderBookingSection() {
   const fallbackLabel = cleanText(booking.fallbackLabel) || 'Abrir calendario de reservas';
 
   if (activeLabel) {
-    activeLabel.textContent = selectedService?.name
-      ? `Servicio seleccionado: ${selectedService.name}${selectedService.duration ? ` (${selectedService.duration})` : ''}`
-      : 'Elige fecha y hora o selecciona un servicio arriba.';
+    if (selectedService?.name) {
+      const meta = [cleanText(selectedService.duration), cleanText(selectedService.price)]
+        .filter(Boolean)
+        .join(' · ');
+      activeLabel.textContent = meta
+        ? `Seleccionado: ${selectedService.name} (${meta})`
+        : `Seleccionado: ${selectedService.name}`;
+    } else {
+      activeLabel.textContent = 'Selecciona un servicio arriba o elige hueco directamente en el calendario.';
+    }
   }
 
   if (isWireframe) {
@@ -383,18 +416,25 @@ function renderBookingSection() {
   } else if (!safeTargetUrl || safeTargetUrl.startsWith('#')) {
     lastMountedCalKey = '';
     container.innerHTML = `
-      <div class="flex flex-col items-center py-6 px-3 text-center space-y-3">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)] text-[var(--color-accent)]" aria-hidden="true">
+      <div class="flex flex-col items-center py-6 px-3 text-center space-y-4">
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(17,17,17,0.06)] text-[var(--color-ink)]" aria-hidden="true">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <rect x="3" y="4" width="18" height="17" rx="3"/>
             <path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18"/>
           </svg>
         </div>
-        <div class="space-y-1">
-          <p class="text-base font-semibold tracking-tight text-[var(--color-ink)]">Reserva online disponible muy pronto</p>
+        <div class="space-y-1.5">
+          <p class="text-base font-bold tracking-tight text-[var(--color-ink)]">Reserva online disponible muy pronto</p>
           <p class="text-xs text-[var(--color-muted)] max-w-xs mx-auto leading-relaxed">
-            Estamos preparando nuestra agenda online para que puedas elegir día y hora directamente desde aquí.
+            Estamos terminando de conectar la agenda. Muy pronto podrás elegir tu hora al instante sin llamadas.
           </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px] font-medium text-[var(--color-muted)]">
+          <span class="meta-chip">1. Elige servicio</span>
+          <span aria-hidden="true">&rarr;</span>
+          <span class="meta-chip">2. Elige hora</span>
+          <span aria-hidden="true">&rarr;</span>
+          <span class="meta-chip">3. Confirmación</span>
         </div>
       </div>
     `;
@@ -445,6 +485,7 @@ function renderFooter() {
   const phoneDisplay = cleanText(b.phoneDisplay);
   const telDigits = phoneDisplay.replace(/[^\d+]/g, '');
   const instagramUrl = sanitizeHref(b.instagramUrl);
+  const name = cleanText(b.name);
 
   if (hours.length === 0 && !address && !phoneDisplay && !instagramUrl) {
     footer.classList.add('hidden');
@@ -459,7 +500,7 @@ function renderFooter() {
     rows.push(`
       <div class="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
         <span class="text-[var(--color-muted)]">${escapeHtml(cleanText(h.days))}</span>
-        <span class="font-medium text-[var(--color-ink)] tabular-nums text-right">${escapeHtml(cleanText(h.time))}</span>
+        <span class="font-semibold text-[var(--color-ink)] tabular-nums text-right">${escapeHtml(cleanText(h.time))}</span>
       </div>
     `);
   });
@@ -470,8 +511,8 @@ function renderFooter() {
         <span class="text-[var(--color-muted)]">Ubicación</span>
         ${
           mapsUrl
-            ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4 text-right">${escapeHtml(address)}</a>`
-            : `<span class="font-medium text-[var(--color-ink)] text-right">${escapeHtml(address)}</span>`
+            ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(17,17,17,0.25)] underline-offset-4 text-right">${escapeHtml(address)}</a>`
+            : `<span class="font-semibold text-[var(--color-ink)] text-right">${escapeHtml(address)}</span>`
         }
       </div>
     `);
@@ -481,7 +522,7 @@ function renderFooter() {
     rows.push(`
       <div class="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
         <span class="text-[var(--color-muted)]">Teléfono</span>
-        <a href="${isWireframe ? '#telefono-wireframe' : `tel:${escapeHtml(telDigits)}`}" class="font-medium text-[var(--color-ink)] tabular-nums hover:underline underline-offset-4">${escapeHtml(phoneDisplay)}</a>
+        <a href="${isWireframe ? '#telefono-wireframe' : `tel:${escapeHtml(telDigits)}`}" class="font-semibold text-[var(--color-ink)] tabular-nums hover:underline underline-offset-4">${escapeHtml(phoneDisplay)}</a>
       </div>
     `);
   }
@@ -490,7 +531,7 @@ function renderFooter() {
     rows.push(`
       <div class="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
         <span class="text-[var(--color-muted)]">Instagram</span>
-        <a href="${escapeHtml(instagramUrl)}" ${instagramUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4">Ver perfil</a>
+        <a href="${escapeHtml(instagramUrl)}" ${instagramUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(17,17,17,0.25)] underline-offset-4">Ver perfil</a>
       </div>
     `);
   }
@@ -500,6 +541,7 @@ function renderFooter() {
     <div class="ios-card divide-y ios-divider overflow-hidden">
       ${rows.join('')}
     </div>
+    ${name ? `<p class="pt-3 text-center text-[11px] font-medium text-[var(--color-muted)]">${escapeHtml(name)}</p>` : ''}
   `;
 }
 
