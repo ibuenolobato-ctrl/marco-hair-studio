@@ -15,36 +15,39 @@
     Vista wireframe de maquetación (solo desarrollo). Edita <code class="font-mono text-[var(--color-ink)]">src/config/salon.config.js</code> para cargar datos reales.
   </div>
 
-  <div class="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-7 px-4 py-6 sm:py-10">
-    <!-- CABECERA TIPO PERFIL DE NEGOCIO -->
+  <div class="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-8 px-4 pt-5 pb-28 sm:pt-8">
+    <!-- CABECERA PROTAGONISTA TIPO APPLE CARD -->
     <header id="salon-header"></header>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-1 space-y-7">
+    <main class="flex-1 space-y-8">
       <!-- SERVICIOS DE PELUQUERÍA -->
-      <section id="servicios" aria-labelledby="services-heading" class="space-y-2.5">
+      <section id="servicios" aria-labelledby="services-heading" class="space-y-3">
         <div class="flex items-center justify-between gap-3">
-          <h2 id="services-heading" class="ios-section-label">Servicios de peluquería</h2>
-          <span id="services-count" class="px-3 text-xs font-medium text-[var(--color-muted)] tabular-nums badge-pill"></span>
+          <h2 id="services-heading" class="ios-section-label">Servicios</h2>
+          <span id="services-count" class="px-2 text-xs font-semibold text-[var(--color-muted)] tabular-nums badge-pill"></span>
         </div>
         <div id="services-list"></div>
       </section>
 
       <!-- RESERVAR CITA -->
-      <section id="reservar" aria-labelledby="booking-heading" class="space-y-2.5">
+      <section id="reservar" aria-labelledby="booking-heading" class="space-y-3">
         <div class="space-y-1">
           <h2 id="booking-heading" class="ios-section-label">Reservar cita</h2>
-          <p id="active-service-label" class="px-3 text-xs text-[var(--color-muted)]"></p>
+          <p id="active-service-label" class="px-2 text-xs font-medium text-[var(--color-muted)]"></p>
         </div>
 
-        <div id="booking-container" class="ios-card p-5 space-y-4"></div>
+        <div id="booking-container" class="ios-card p-5 sm:p-6 space-y-4"></div>
         <div id="booking-secondary-actions" class="flex flex-wrap items-center gap-2.5 px-1"></div>
       </section>
     </main>
 
     <!-- INFORMACIÓN PRÁCTICA -->
-    <footer id="salon-footer" class="space-y-2.5 pb-2"></footer>
+    <footer id="salon-footer" class="space-y-3 pb-2"></footer>
   </div>
+
+  <!-- BARRA FLOTANTE INFERIOR ESTILO APP iOS -->
+  <aside id="ios-dock" aria-label="Acceso rápido a reserva" class="ios-dock"></aside>
 
   <script type="module" src="/src/main.js"></script>
 </body>

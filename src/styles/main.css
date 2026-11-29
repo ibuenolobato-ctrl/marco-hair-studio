@@ -6,19 +6,20 @@
 }
 
 :root {
-  --color-bg: #F5F5F7;
+  --color-bg: #F4F3F0;
   --color-surface: #FFFFFF;
-  --color-ink: #111111;
+  --color-ink: #111113;
   --color-muted: #6E6E73;
-  --color-accent: #111111;
+  --color-accent: #111113;
   --color-accent-fg: #FFFFFF;
-  --color-separator: rgba(17, 17, 17, 0.08);
+  --color-champagne: #D4B07A;
+  --color-separator: rgba(17, 17, 19, 0.08);
 }
 
 @layer base {
   body {
     background-color: var(--color-bg);
-    background-image: radial-gradient(circle at 50% 0%, rgba(17, 17, 17, 0.035) 0%, transparent 52%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(17, 17, 19, 0.04) 0%, transparent 50%);
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.5;
@@ -47,6 +48,23 @@
     flex-shrink: 0;
   }
 
+  /* Cabecera protagonista estilo Apple Card Obsidian */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    background-color: #111113;
+    background-image:
+      radial-gradient(circle at 92% 8%, rgba(212, 176, 122, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 10% 100%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+      linear-gradient(160deg, #18181C 0%, #0E0E10 100%);
+    color: #FAFAF9;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 24px 48px -22px rgba(17, 17, 19, 0.55);
+  }
+
   .ios-card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-separator);
@@ -54,30 +72,52 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       0 1px 2px rgba(0, 0, 0, 0.03),
-      0 12px 32px -18px rgba(0, 0, 0, 0.12);
+      0 12px 30px -18px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Tarjeta grande individual de servicio */
+  .service-card {
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-separator);
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 6px rgba(0, 0, 0, 0.03),
+      0 14px 28px -18px rgba(0, 0, 0, 0.12);
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .service-card:hover {
+    border-color: rgba(17, 17, 19, 0.25);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 18px 36px -18px rgba(0, 0, 0, 0.18);
+  }
+  .service-card:active {
+    transform: scale(0.985);
+  }
+  .service-card.is-selected {
+    border-color: var(--color-ink);
+    box-shadow:
+      0 0 0 1px var(--color-ink),
+      0 18px 36px -18px rgba(17, 17, 19, 0.26);
   }
 
   .ios-section-label {
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
-    padding-inline: 0.75rem;
+    padding-inline: 0.5rem;
   }
 
   .ios-divider {
     border-color: var(--color-separator);
-  }
-
-  .service-row {
-    transition: background-color 180ms ease;
-  }
-  .service-row:hover {
-    background-color: rgba(17, 17, 17, 0.018);
-  }
-  .service-row.is-selected {
-    background-color: rgba(17, 17, 17, 0.035);
   }
 
   .btn-pill-primary {
@@ -85,7 +125,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0.58rem 1.15rem;
+    padding: 0.6rem 1.2rem;
     border-radius: 9999px;
     background-color: var(--color-accent);
     color: var(--color-accent-fg);
@@ -93,7 +133,7 @@
     font-weight: 700;
     letter-spacing: -0.01em;
     cursor: pointer;
-    box-shadow: 0 2px 8px -2px rgba(17, 17, 17, 0.28);
+    box-shadow: 0 3px 10px -2px rgba(17, 17, 19, 0.3);
     transition:
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
       opacity 160ms ease,
@@ -101,10 +141,58 @@
   }
   .btn-pill-primary:hover {
     opacity: 0.9;
-    box-shadow: 0 4px 14px -3px rgba(17, 17, 17, 0.34);
   }
   .btn-pill-primary:active {
     transform: scale(0.955);
+  }
+
+  .btn-pill-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.25rem;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    color: #111113;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms ease;
+  }
+  .btn-pill-light:hover {
+    background-color: #F4F3F0;
+  }
+  .btn-pill-light:active {
+    transform: scale(0.955);
+  }
+
+  .btn-pill-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.56rem 1rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FAFAF9;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms ease;
+  }
+  .btn-pill-glass:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+  .btn-pill-glass:active {
+    transform: scale(0.96);
   }
 
   .btn-pill-secondary {
@@ -112,9 +200,9 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0.52rem 0.98rem;
+    padding: 0.54rem 1rem;
     border-radius: 9999px;
-    background-color: rgba(17, 17, 17, 0.055);
+    background-color: rgba(17, 17, 19, 0.06);
     color: var(--color-ink);
     font-size: 0.8125rem;
     font-weight: 600;
@@ -124,7 +212,7 @@
       background-color 160ms ease;
   }
   .btn-pill-secondary:hover {
-    background-color: rgba(17, 17, 17, 0.095);
+    background-color: rgba(17, 17, 19, 0.1);
   }
   .btn-pill-secondary:active {
     transform: scale(0.96);
@@ -134,14 +222,50 @@
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.2rem 0.58rem;
+    padding: 0.22rem 0.62rem;
     border-radius: 9999px;
-    background-color: rgba(17, 17, 17, 0.055);
+    background-color: rgba(17, 17, 19, 0.055);
     color: var(--color-muted);
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .meta-chip-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(250, 250, 249, 0.9);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Barra flotante inferior estilo app nativa iOS */
+  .ios-dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100% - 2rem);
+    max-width: 30rem;
+    z-index: 40;
+    padding: 0.65rem 0.75rem 0.65rem 1.15rem;
+    border-radius: 9999px;
+    background-color: rgba(17, 17, 19, 0.88);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FAFAF9;
+    box-shadow:
+      0 18px 40px -12px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .cal-embed-mount {

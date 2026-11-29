@@ -247,57 +247,55 @@ function renderHeader() {
 
   const addressHtml = address
     ? mapsUrl
-      ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-ink)] hover:underline underline-offset-4">
-          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--color-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+      ? `<a href="${escapeHtml(mapsUrl)}" ${mapsUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1.5 text-xs font-medium text-white/75 hover:text-white underline decoration-white/25 underline-offset-4">
+          <svg class="h-3.5 w-3.5 shrink-0 text-[var(--color-champagne)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
           <span>${escapeHtml(address)}</span>
         </a>`
-      : `<p class="text-xs font-medium text-[var(--color-muted)]">${escapeHtml(address)}</p>`
+      : `<p class="text-xs font-medium text-white/70">${escapeHtml(address)}</p>`
     : '';
 
-  const actions = [];
+  const actions = [
+    `<a href="#servicios" class="btn-pill-light badge-pill">Elegir servicio &darr;</a>`
+  ];
   if (phoneDisplay && telDigits) {
     actions.push(
-      `<a href="${isWireframe ? '#telefono-wireframe' : `tel:${escapeHtml(telDigits)}`}" class="btn-pill-secondary badge-pill tabular-nums">Llamar &middot; ${escapeHtml(phoneDisplay)}</a>`
+      `<a href="${isWireframe ? '#telefono-wireframe' : `tel:${escapeHtml(telDigits)}`}" class="btn-pill-glass badge-pill tabular-nums">${escapeHtml(phoneDisplay)}</a>`
     );
   }
   if (waHref) {
     actions.push(
-      `<a href="${isWireframe ? '#whatsapp-wireframe' : escapeHtml(waHref)}" ${isWireframe ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn-pill-secondary badge-pill">WhatsApp</a>`
+      `<a href="${isWireframe ? '#whatsapp-wireframe' : escapeHtml(waHref)}" ${isWireframe ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn-pill-glass badge-pill">WhatsApp</a>`
     );
   }
-  actions.push(
-    `<a href="#servicios" class="btn-pill-primary badge-pill">Reservar cita</a>`
-  );
 
   header.innerHTML = `
-    <div class="ios-card p-6 space-y-5">
-      <div class="flex items-start gap-4">
-        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[var(--color-ink)] text-[var(--color-surface)] shadow-md" aria-hidden="true">
-          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none">
-            <circle cx="23" cy="41" r="6.5" stroke="currentColor" stroke-width="3.8"/>
-            <circle cx="41" cy="41" r="6.5" stroke="currentColor" stroke-width="3.8"/>
-            <path d="M27.5 36.5L42 16" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M36.5 36.5L22 16" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+    <div class="hero-card p-6 sm:p-7 space-y-6">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 text-white" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 64 64" fill="none">
+            <circle cx="23" cy="41" r="6.5" stroke="currentColor" stroke-width="4"/>
+            <circle cx="41" cy="41" r="6.5" stroke="currentColor" stroke-width="4"/>
+            <path d="M27.5 36.5L42 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36.5 36.5L22 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="min-w-0 flex-1 space-y-1">
-          ${shortDesc ? `<p class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">${escapeHtml(shortDesc)}</p>` : ''}
-          ${name ? `<h1 class="font-editorial text-[34px] leading-[1.02] tracking-tight text-[var(--color-ink)] sm:text-[38px]">${escapeHtml(name)}</h1>` : ''}
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            ${
-              hoursSnippet
-                ? `<span class="meta-chip tabular-nums">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                    ${escapeHtml(hoursSnippet)}
-                  </span>`
-                : ''
-            }
-            ${addressHtml}
-          </div>
-        </div>
+        ${
+          hoursSnippet
+            ? `<span class="meta-chip-dark tabular-nums">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                ${escapeHtml(hoursSnippet)}
+              </span>`
+            : ''
+        }
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 border-t ios-divider pt-4">
+      <div class="space-y-1.5">
+        ${shortDesc ? `<p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-champagne)]">${escapeHtml(shortDesc)}</p>` : ''}
+        ${name ? `<h1 class="font-editorial text-[42px] leading-[0.96] tracking-tight text-white sm:text-[48px]">${escapeHtml(name)}</h1>` : ''}
+        ${addressHtml ? `<div class="pt-1.5">${addressHtml}</div>` : ''}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
         ${actions.join('')}
       </div>
     </div>
@@ -314,7 +312,7 @@ function renderServices() {
     : [];
 
   if (countEl) {
-    countEl.textContent = services.length > 0 ? `${services.length} servicios` : '';
+    countEl.textContent = services.length > 0 ? `${services.length} opciones` : '';
   }
 
   if (services.length === 0) {
@@ -326,33 +324,44 @@ function renderServices() {
     return;
   }
 
-  const rowsHtml = services
+  const cardsHtml = services
     .map((srv, idx) => {
       const name = cleanText(srv.name);
       const duration = cleanText(srv.duration);
       const price = cleanText(srv.price);
       const desc = cleanText(srv.description);
       const isSelected = selectedService && selectedService.name === srv.name;
+      const isCombo = name.includes('+');
+      const num = String(idx + 1).padStart(2, '0');
 
       return `
-        <article class="service-row ${isSelected ? 'is-selected' : ''} flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
-          <div class="min-w-0 flex-1 space-y-1.5">
-            <h3 class="text-[16px] font-bold tracking-tight text-[var(--color-ink)] leading-snug">${escapeHtml(name)}</h3>
-            <div class="flex flex-wrap items-center gap-2">
-              ${
-                duration
-                  ? `<span class="meta-chip tabular-nums">
-                      <svg class="h-3 w-3 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
-                      ${escapeHtml(duration)}
-                    </span>`
-                  : ''
-              }
-              ${desc ? `<span class="text-xs text-[var(--color-muted)]">${escapeHtml(desc)}</span>` : ''}
+        <article data-service-card="${idx}" class="service-card ${isSelected ? 'is-selected' : ''} flex flex-col justify-between gap-5 p-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold tracking-widest text-[var(--color-muted)]">${num}</span>
+              <div class="flex items-center gap-1.5">
+                ${isCombo ? `<span class="badge-pill rounded-full bg-[#111113] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Completo</span>` : ''}
+                ${
+                  duration
+                    ? `<span class="meta-chip tabular-nums">
+                        <svg class="h-3 w-3 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                        ${escapeHtml(duration)}
+                      </span>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold tracking-tight text-[var(--color-ink)] leading-snug">${escapeHtml(name)}</h3>
+              ${desc ? `<p class="text-xs text-[var(--color-muted)] leading-relaxed">${escapeHtml(desc)}</p>` : ''}
             </div>
           </div>
 
-          <div class="flex items-center gap-3.5 shrink-0">
-            ${price ? `<span class="text-xl font-extrabold tracking-tight text-[var(--color-ink)] tabular-nums badge-pill sm:text-2xl">${escapeHtml(price)}</span>` : ''}
+          <div class="flex items-end justify-between gap-3 border-t ios-divider pt-4">
+            <div>
+              ${price ? `<span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">Precio</span><span class="text-3xl font-extrabold tracking-tight text-[var(--color-ink)] tabular-nums leading-none">${escapeHtml(price)}</span>` : ''}
+            </div>
             <button type="button" data-service-index="${idx}" class="${isSelected ? 'btn-pill-secondary' : 'btn-pill-primary'} badge-pill">
               ${isSelected ? 'Elegido ✓' : 'Reservar'}
             </button>
@@ -362,20 +371,57 @@ function renderServices() {
     })
     .join('');
 
-  listEl.innerHTML = `<div class="ios-card divide-y ios-divider overflow-hidden">${rowsHtml}</div>`;
+  listEl.innerHTML = `<div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">${cardsHtml}</div>`;
+
+  const handleSelect = (idx) => {
+    const targetService = services[idx];
+    if (!targetService) return;
+    selectedService = targetService;
+    renderServices();
+    renderBookingSection();
+    renderDock();
+    const bookingSection = document.getElementById('reservar');
+    if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  listEl.querySelectorAll('[data-service-card]').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('button')) return;
+      handleSelect(Number(card.getAttribute('data-service-card')));
+    });
+  });
 
   listEl.querySelectorAll('[data-service-index]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const idx = Number(btn.getAttribute('data-service-index'));
-      const targetService = services[idx];
-      if (!targetService) return;
-      selectedService = targetService;
-      renderServices();
-      renderBookingSection();
-      const bookingSection = document.getElementById('reservar');
-      if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+      handleSelect(Number(btn.getAttribute('data-service-index')));
     });
   });
+}
+
+function renderDock() {
+  const dock = document.getElementById('ios-dock');
+  if (!dock) return;
+
+  const businessName = cleanText(activeConfig.business?.name) || 'Reservar cita';
+  const hasSelected = Boolean(selectedService?.name);
+  const title = hasSelected ? selectedService.name : businessName;
+  const sub = hasSelected
+    ? [cleanText(selectedService.duration), cleanText(selectedService.price)].filter(Boolean).join(' · ')
+    : 'Elige un servicio para reservar';
+  const targetHref = hasSelected ? '#reservar' : '#servicios';
+  const ctaText = hasSelected ? 'Ir a agenda' : 'Ver servicios';
+
+  dock.innerHTML = `
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="truncate text-xs font-bold text-white leading-tight">${escapeHtml(title)}</p>
+        <p class="truncate text-[11px] font-medium text-white/65 tabular-nums">${escapeHtml(sub)}</p>
+      </div>
+      <a href="${targetHref}" class="btn-pill-light badge-pill py-2! px-4! text-xs">
+        ${ctaText} &rarr;
+      </a>
+    </div>
+  `;
 }
 
 function renderBookingSection() {
@@ -555,6 +601,7 @@ function init() {
   renderServices();
   renderBookingSection();
   renderFooter();
+  renderDock();
 }
 
 document.addEventListener('DOMContentLoaded', init);
