@@ -30,27 +30,34 @@ export const SALON_CONFIG = {
     instagramUrl: ''
   },
 
-  // [PENDIENTE DE CONFIRMAR CON MARCO] Horario exacto de apertura (sustituir el texto cuando se confirme)
+  // Horario base confirmado por Marco ("10-10" = 10:00 a 22:00, con apertura/cierre flexible en Cal.com)
   hours: [
-    { days: 'Lunes a Viernes', time: 'Horario pendiente de confirmar' }
+    { days: 'Horario habitual', time: '10:00 – 22:00 (según disponibilidad)' }
   ],
 
   booking: {
     // Motor de reservas: "calcom" (embed oficial de Cal.com) o "external" (botón a enlace externo)
     provider: 'calcom',
-    // [PENDIENTE DE CONFIRMAR CON MARCO] URL base de Cal.com / Cal.eu tras crear su cuenta (ej. "https://cal.com/marco-hair-studio")
+    // [PENDIENTE] URL base de Cal.com / Cal.eu tras crear su cuenta con su Gmail (ej. "https://cal.com/marco-hair-studio")
     calEmbedUrl: '',
     // Texto opcional del botón si se usa proveedor "external"
     fallbackLabel: ''
   },
 
-  // [PENDIENTE DE CONFIRMAR CON MARCO] Completar duración, precio y bookingUrl específico en Cal.com (o añadir más servicios)
+  // Servicios confirmados por Marco. Añade el bookingUrl de cada evento cuando esté creada su cuenta en Cal.com.
   services: [
     {
-      name: 'Corte',
-      duration: '',
-      price: '',
-      description: 'Corte personalizado y acabado.',
+      name: 'Corte de pelo',
+      duration: '30 min',
+      price: '7 €',
+      description: '',
+      bookingUrl: ''
+    },
+    {
+      name: 'Corte + Barba completa',
+      duration: '45 min',
+      price: '9 €',
+      description: '',
       bookingUrl: ''
     }
   ]
