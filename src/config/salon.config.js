@@ -22,12 +22,12 @@ export const SALON_CONFIG = {
     address: '',
     // [PENDIENTE DE CONFIRMAR CON MARCO] Enlace completo de Google Maps
     googleMapsUrl: '',
-    // [PENDIENTE DE CONFIRMAR CON MARCO] Teléfono formateado visible (ej. "665 69 45 57")
-    phoneDisplay: '',
-    // [PENDIENTE DE CONFIRMAR CON MARCO] WhatsApp en formato internacional sin "+" (ej. "34665694557")
-    whatsappNumber: '',
-    // [PENDIENTE DE CONFIRMAR CON MARCO] URL completa de Instagram (ej. "https://instagram.com/...")
-    instagramUrl: ''
+    // Teléfono formateado visible
+    phoneDisplay: '665 69 45 57',
+    // WhatsApp en formato internacional sin "+"
+    whatsappNumber: '34665694557',
+    // URL completa de Instagram del estudio
+    instagramUrl: 'https://instagram.com/marcohairstudio_'
   },
 
   // Horario base confirmado por Marco ("10-10" = 10:00 a 22:00, con apertura/cierre flexible en Cal.com)
@@ -38,13 +38,13 @@ export const SALON_CONFIG = {
   booking: {
     // Motor de reservas: "calcom" (embed oficial de Cal.com) o "external" (botón a enlace externo)
     provider: 'calcom',
-    // [PENDIENTE] URL base de Cal.com / Cal.eu tras crear su cuenta con su Gmail (ej. "https://cal.com/marco-hair-studio")
-    calEmbedUrl: '',
+    // URL base de Cal.com de Marco
+    calEmbedUrl: 'https://cal.com/marco-bueno-qklqe3',
     // Texto opcional del botón si se usa proveedor "external"
     fallbackLabel: ''
   },
 
-  // Servicios confirmados por Marco. Añade el bookingUrl de cada evento cuando esté creada su cuenta en Cal.com.
+  // Servicios confirmados por Marco. Si se deja bookingUrl vacío usa calEmbedUrl.
   services: [
     {
       name: 'Corte de pelo',
@@ -54,7 +54,7 @@ export const SALON_CONFIG = {
       bookingUrl: ''
     },
     {
-      name: 'Corte + Barba completa',
+      name: 'Corte + Barba completa + Cejas',
       duration: '45 min',
       price: '9 €',
       description: '',
