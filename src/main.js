@@ -206,8 +206,13 @@ function mountCalInlineEmbed(container, calInfo) {
   });
   window.Cal.ns[ns]('ui', {
     theme: 'light',
-    hideEventTypeDetails: false,
-    layout: 'month_view'
+    hideEventTypeDetails: true,
+    layout: 'month_view',
+    cssVarsPerTheme: {
+      light: {
+        'cal-brand': '#111113'
+      }
+    }
   });
 }
 
